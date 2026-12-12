@@ -20,7 +20,7 @@ project-area overlap, not walking access to stops or changes in transit service.
 
 ## Original sources and method
 
-- [Omaha–Douglas County GIS: Streetcar Area of Interest](https://dcgis.org/server/rest/services/Hosted/Streetcar_Area_of_Interest/FeatureServer/0) — the original project-area polygon used in the overlay.
+- [Original county GIS data (GeoJSON)](https://dcgis.org/server/rest/services/Hosted/Streetcar_Area_of_Interest/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) — the original project-area polygon used in the overlay.
 - [U.S. Census Bureau: 2010 block-group boundaries](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2010/MapServer/16) — all 727 project GEOIDs matched this boundary vintage.
 - [Our cluster assignments and household counts](results/cluster_assignments.csv).
 
