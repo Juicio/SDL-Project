@@ -18,16 +18,16 @@ csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa
 link-citations: true
 colorlinks: true
 output:
-  bookdown::pdf_document2:
-    toc: true
-    toc_depth: 2
-    number_sections: true
   bookdown::html_document2:
     toc: true
     toc_depth: 2
     number_sections: true
     theme: flatly
     df_print: paged
+  bookdown::pdf_document2:
+    toc: true
+    toc_depth: 2
+    number_sections: true
 abstract: |
   Personal vehicle ownership can impose a substantial financial burden on households, particularly in metropolitan areas where low-density development and limited transit make driving necessary to reach employment and essential services. This study examines how neighborhood form, transit access, vehicle availability, and employment accessibility vary across the Omaha-Council Bluffs metropolitan area. Using the U.S. Environmental Protection Agency's Smart Location Database (SLD 3.0), we combine neighborhood clustering, predictive modeling, employment accessibility analysis, and regional comparisons to investigate automobile dependence and transit equity. Five neighborhood archetypes are identified that demonstrate households without vehicles are most concentrated in the most transit-served areas. Residential density and proximity to transit stops are shown as major drivers of household vehicle ownership. Spatial analysis identifies transit-gap locations, including central Omaha neighborhoods and car-free block groups with limited employment accessibility. Regional comparisons further indicate that Council Bluffs generally has weaker transit and employment access than Omaha. Together, these findings provide city planners and regional agencies with a practical framework for protecting service in transit-dependent neighborhoods and prioritizing route, frequency, first- and last-mile, and land-use improvements where needs are greatest.
 ---
@@ -925,6 +925,69 @@ kable(
   kable_styling(latex_options = c("striped", "hold_position", "scale_down"))
 ```
 
+```{r fig-zero-car-scatter, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Zero-Vehicle Household Share vs. Walkability and Residential Density"}
+
+if ("Pct_AO0" %in% names(sld_clean)) {
+  sld_clean <- sld_clean %>%
+    mutate(Pct_ZeroCar = as.numeric(Pct_AO0) * 100)
+} else if (all(c("AutoOwn0", "HH") %in% names(sld_clean))) {
+  sld_clean <- sld_clean %>%
+    mutate(
+      AutoOwn0 = as.numeric(AutoOwn0),
+      HH       = as.numeric(HH),
+      Pct_ZeroCar = if_else(HH > 0, (AutoOwn0 / HH) * 100, NA_real_)
+    )
+}
+
+scatter_data <- sld_clean %>%
+  select(
+    jurisdiction,
+    Pct_ZeroCar,
+    `National Walkability Index (NatWalkInd)` = NatWalkInd,
+    `Gross Residential Density (D1A, Units/Acre)` = D1A
+  ) %>%
+  pivot_longer(
+    cols = c(`National Walkability Index (NatWalkInd)`, `Gross Residential Density (D1A, Units/Acre)`),
+    names_to = "predictor",
+    values_to = "x_val"
+  ) %>%
+  filter(!is.na(Pct_ZeroCar), !is.na(x_val))
+
+ggplot(scatter_data, aes(x = x_val, y = Pct_ZeroCar, color = jurisdiction, fill = jurisdiction)) +
+  geom_point(alpha = 0.3, size = 1.5) +
+  geom_smooth(method = "loess", se = TRUE, linewidth = 1.1, alpha = 0.2) +
+  facet_wrap(~ predictor, scales = "free_x", ncol = 2) +
+  scale_y_continuous(limits = c(0, 75), labels = function(x) paste0(x, "%")) +
+  scale_color_manual(
+    values = c("Council Bluffs (IA)" = "#8B0000", "Omaha (NE)" = "#1A3B5C")
+  ) +
+  scale_fill_manual(
+    values = c("Council Bluffs (IA)" = "#B24C4C", "Omaha (NE)" = "#3A6B88")
+  ) +
+  labs(
+    title = "Zero-Vehicle Household Share vs. Walkability and Residential Density",
+    subtitle = "Bivariate comparison by jurisdiction across Omaha (NE) and Council Bluffs (IA) block groups",
+    x = "Indicator Value",
+    y = "Zero-Vehicle Households (%)",
+    color = "Jurisdiction",
+    fill = "Jurisdiction"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    legend.position = "top",
+    legend.title = element_text(face = "bold", size = 10),
+    legend.text = element_text(size = 9),
+    strip.text = element_text(face = "bold", size = 9.5),
+    strip.background = element_rect(fill = "#F2F2F2", color = NA),
+    plot.title = element_text(face = "bold", size = 12),
+    plot.subtitle = element_text(size = 9.5, color = "gray30", margin = margin(b = 10)),
+    panel.grid.minor = element_blank(),
+    panel.spacing = unit(1.2, "lines")
+  )
+```
+To see how neighborhood layout is related to car free living, Figure \@ref(fig:fig-zero-car-scatter) compares the number of zero car households and walkability and residential density. For both the percent of zero car households increase as housing gets denser. Car ownership is also lower in areas that have a higher walkability index as individuals are less reliant on cars for transportation. Zero car households are more common in the dense residential core of Omaha where walkability is high. 
+
+
 ```{r, echo = FALSE, Message = FALSE}
 library(data.table)
 library(tidyverse)
@@ -996,7 +1059,7 @@ clean_data <- sld_clean %>%
 
 metro_map_sf <- metro_shapes %>%
   inner_join(clean_data, by = "GEOID12")
-#cat("Successfully matched block groups:", nrow(metro_map_sf), "\n")
+
 ```
 
 **Transit Need vs Job Accessibility**
