@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+shapely
+pyproj
+beautifulsoup4
+reportlab
+Pillow

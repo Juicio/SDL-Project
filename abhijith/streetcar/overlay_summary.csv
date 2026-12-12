@@ -1,0 +1,4 @@
+group,block_groups,gap_candidates,higher_carfree,missing_D5BR,households,zero_car_households,household_weighted_carfree_pct
+Any project-area overlap,24,0,20,1,11230,1849,16.464826357969724
+At least 10% overlap,20,0,17,0,9377,1546,16.487149408126268
+No project-area overlap,703,47,162,364,306483,17952,5.8574211293938

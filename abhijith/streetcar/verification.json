@@ -1,0 +1,14 @@
+{
+  "blockgroups": 727,
+  "matched_2010_boundaries": 727,
+  "baseline_candidates": 47,
+  "overlap_blockgroups": 24,
+  "overlap_10pct_blockgroups": 20,
+  "candidates_any_overlap": 0,
+  "candidates_10pct_overlap": 0,
+  "source_sha256": {
+    "project_area.geojson": "3b9cd4b8fbe67948f088ca6f2014f54cbddd934eb6a4482238deaf79c1cc92f6",
+    "blockgroups_2010.geojson.gz": "cdc4e63a23ff658d3959382ec449ccb2613eeac4b0f86a4edb611cb193de63b1",
+    "county_layer_metadata.json": "7592a5d1297f9192d3e6c242dce1707152aec8b8da750f4bd1a6cd74a0017720"
+  }
+}

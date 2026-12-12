@@ -1,0 +1,25 @@
+GEOID,Archetype,HH,AutoOwn0,Pct_AO0,D4A,D4C,D5BR,higher_carfree,jobs_data_available,gap_candidate,project_overlap_pct,any_project_overlap,overlap_at_least_10pct
+310550018003,Transit-Accessible Mixed-Use Centers,969,85,0.087719298,214.58,31.33,72062.0,True,True,False,65.76431639073637,True,True
+310550050005,Transit-Served Residential Areas,375,93,0.248,111.31,7.67,58012.0,True,True,False,55.47236010311286,True,True
+310550040001,Transit-Accessible Mixed-Use Centers,524,284,0.541984733,126.07,12.67,51879.0,True,True,False,100.00000000000006,True,True
+310550005001,Transit-Poor Mixed-Use Areas,685,33,0.048175182,,46.0,,False,False,False,5.317288783560325,True,False
+310550039001,Transit-Served Residential Areas,614,164,0.267100977,223.97,2.0,61948.0,True,True,False,0.15169139135667978,True,False
+310550039002,Transit-Accessible Mixed-Use Centers,227,32,0.140969163,280.29,4.0,52374.0,True,True,False,0.6039044881008283,True,False
+310550043001,Transit-Accessible Mixed-Use Centers,578,131,0.226643599,175.69,7.67,67053.0,True,True,False,100.00000000000001,True,True
+310550040003,Transit-Served Residential Areas,552,59,0.106884058,245.42,6.0,69440.0,True,True,False,90.95311253143706,True,True
+310550042001,Transit-Accessible Mixed-Use Centers,325,36,0.110769231,324.55,4.0,45604.0,True,True,False,100.00000000000003,True,True
+310550042002,Transit-Served Residential Areas,415,47,0.113253012,100.58,,44172.0,True,True,False,10.56527761024727,True,True
+310550043002,Transit-Served Residential Areas,552,105,0.190217391,253.47,5.0,63325.0,True,True,False,62.84908720877733,True,True
+310550044001,Transit-Accessible Mixed-Use Centers,230,14,0.060869565,37.55,8.67,53052.0,False,True,False,14.210387965007747,True,True
+310550040002,Transit-Accessible Mixed-Use Centers,590,61,0.103389831,0.0,13.33,66900.0,True,True,False,100.00000000000007,True,True
+310550050002,Transit-Accessible Mixed-Use Centers,359,94,0.26183844,260.18,4.0,62920.0,True,True,False,56.61514486365378,True,True
+310550049005,Transit-Served Residential Areas,412,46,0.111650485,476.1,9.67,62775.0,True,True,False,25.224943307594593,True,True
+310550049006,Transit-Accessible Mixed-Use Centers,327,74,0.226299694,551.2,7.67,51389.0,True,True,False,8.666508796481914,True,False
+310550050003,Transit-Served Residential Areas,407,42,0.103194103,291.02,5.0,65476.0,True,True,False,54.862451970992076,True,True
+310550018002,Transit-Accessible Mixed-Use Centers,889,37,0.041619798,366.13,32.0,63729.0,False,True,False,49.62725531633354,True,True
+310550051003,Transit-Served Residential Areas,268,31,0.115671642,335.28,8.0,73844.0,True,True,False,59.751789045866204,True,True
+310550019002,Transit-Served Residential Areas,418,140,0.33492823,112.65,5.67,60595.0,True,True,False,25.338110903984298,True,True
+310550016002,Transit-Accessible Mixed-Use Centers,5,0,0.0,282.98,16.0,69436.0,False,True,False,25.718298137691466,True,True
+310550016001,Transit-Accessible Mixed-Use Centers,243,27,0.111111111,209.21,42.0,70230.0,True,True,False,26.43246776288498,True,True
+310550018001,Transit-Accessible Mixed-Use Centers,568,111,0.195422535,130.09,19.67,52832.0,True,True,False,73.57259937121574,True,True
+310550019001,Transit-Accessible Mixed-Use Centers,698,103,0.14756447,182.39,16.67,72650.0,True,True,False,100.00000000000006,True,True
