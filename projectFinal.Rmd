@@ -1163,18 +1163,6 @@ To address these disparities, Metro Transit and regional planning agencies shoul
 
 Statistical analysis of the differences between Omaha and Council Bluffs demonstrated that transit equity is split at the Nebraska-Iowa state border. While Omaha has walkable spaces and access to public transit, Council Bluffs residents experience deficits. Council Bluffs features challenges associated with automotive oriented urban design. This can be observed in the poor transit system that cuts off residents from job opportunities. Funding a greater number of transit lines within the Council Bluffs metropolitan area would aid in reducing inequality between the states. Establishing bi-state cooperation would also allow for more effective transition between Omaha and Council Bluffs transit systems, as well as a unified fare structure.  
 
-# Final Project Outline
-
-The analyses and results of this Draft Project have opened up paths for more discovery and tool creation. The following is an outline to move the study further:
-
-- While several maps were created to illustrate important features regarding the transit gap in the Metro area, each colored area contains more information than the static plot shows. Creating a Shiny Dashboard to allow a user to hover over each area will allow them to gain greater insight into the results of our investigation.
-
-- A 3 mile long street car is being constructed in Omaha's metro core along Harney and Farnam Steets. This is one of the primary investments in transportation currently ongoing in the city. While it is meant for economic development, we can expand our analysis by profiling the census block located along the proposed path of the car, then compare this area to other blocks in our dataset to see if transportation investment is relieving any existing transportation inequity
-
-- Micromobility in the form of bikeshare hubs and electric scooter stations have become popular in cities to aid in transportation. Based on our findings, we can investigate whether these stations provide any relief to transit desert areas. We can find these hubs using Douglas county GIS and create a radius around this infrastructure to determine which blocks are benefiting from expanding micromobility investment. This would allow us to see if this is helping to relieve transportation inequality.
-
-- Our research highlights how limited transportation alternatives can increase reliance on private vehicles. We can expand this by combining neighborhood income data with estimated vehicle ownership and public transit costs to examine the potential financial burden of automobile dependence across different neighborhood types. This would help quantify the economic implications of the transit gap and strengthen our urban equity recommendations.
-
 # Code Availability
 
 All reports, code, and datasets can be found at:
