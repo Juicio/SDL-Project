@@ -18,16 +18,16 @@ csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa
 link-citations: true
 colorlinks: true
 output:
+  bookdown::pdf_document2:
+    toc: true
+    toc_depth: 2
+    number_sections: true
   bookdown::html_document2:
     toc: true
     toc_depth: 2
     number_sections: true
     theme: flatly
     df_print: paged
-  bookdown::pdf_document2:
-    toc: true
-    toc_depth: 2
-    number_sections: true
 abstract: |
   Personal vehicle ownership can impose a substantial financial burden on households, particularly in metropolitan areas where low-density development and limited transit make driving necessary to reach employment and essential services. This study examines how neighborhood form, transit access, vehicle availability, and employment accessibility vary across the Omaha-Council Bluffs metropolitan area. Using the U.S. Environmental Protection Agency's Smart Location Database (SLD 3.0), we combine neighborhood clustering, predictive modeling, employment accessibility analysis, and regional comparisons to investigate automobile dependence and transit equity. Five neighborhood archetypes are identified that demonstrate households without vehicles are most concentrated in the most transit-served areas. Residential density and proximity to transit stops are shown as major drivers of household vehicle ownership. Spatial analysis identifies transit-gap locations, including central Omaha neighborhoods and car-free block groups with limited employment accessibility. Regional comparisons further indicate that Council Bluffs generally has weaker transit and employment access than Omaha. Together, these findings provide city planners and regional agencies with a practical framework for protecting service in transit-dependent neighborhoods and prioritizing route, frequency, first- and last-mile, and land-use improvements where needs are greatest.
 ---
@@ -48,6 +48,19 @@ knitr::opts_chunk$set(
   fig.width = 7,        # Standard plot width
   fig.height = 4.5       # Standard plot height
 )
+
+caption_below <- function(tbl) {
+  if (!knitr::is_latex_output()) return(tbl)
+  out <- as.character(tbl)
+  cap_pos <- regexpr("\\\\caption\\{[^\n]*\n", out)
+  if (cap_pos == -1) return(tbl)
+  cap <- regmatches(out, cap_pos)
+  out <- sub("\\\\caption\\{[^\n]*\n", "", out)
+  end_pos <- regexpr("\\end{table}", out, fixed = TRUE)
+  out <- paste0(substr(out, 1, end_pos - 1), cap,
+                substr(out, end_pos, nchar(out)))
+  knitr::asis_output(out)
+}
 
 # Load core packages required for the project
 library(tidyverse)
@@ -332,12 +345,17 @@ performance_table <- model_performance %>%
   ) %>%
   arrange(RMSE)
 
-# Basic kable call with caption attached
 knitr::kable(
   performance_table,
-  caption = "The final evaluation metrics of the three trained models.",
-  align = c("l", "c", "c", "c")
-)
+  caption    = "The final evaluation metrics of the three trained models.",
+  align      = c("l", "c", "c", "c"),
+  toprule    = "",
+  midrule    = "",
+  bottomrule = "",
+  linesep    = ""
+) %>%
+  kableExtra::kable_styling(latex_options = "HOLD_position") %>%
+  caption_below()
 ```
 
 To evaluate predictive performance, three distinct regression models were trained and compared: 1) Ordinary Least Squares Linear Regression; 2) Random Forest ensemble; 3) Gradient Boosted Decision Tree ensemble. The R-packages lm, ranger, and xgboost were used, respectively. The Random Forest was parameterized with 500 trees, an explicit node complexity threshold, and a subset of 4 predictor variables randomly sampled at each split. The Gradient Boosted model was configured with 500 trees, a maximum tree depth of 4, and a conservative learning rate of 0.05 to prevent overfitting.
