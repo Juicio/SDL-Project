@@ -139,6 +139,8 @@ The fourth question asks whether transit access differs between Omaha and Counci
 
 ## K-Clustering Neighborhood Archetypes
 
+K-means grouped census block groups with similar land-use and transportation characteristics. After reviewing the profile of each group, we assigned descriptive names to the five groups.
+
 The analysis classified 727 census block groups in Douglas and Sarpy Counties in Nebraska and Pottawattamie County in Iowa. Six measures from the U.S. Environmental Protection Agency's Smart Location Database were used: population density, employment density, the balance between employment and households, street-intersection density, transit access, and automobile access to regional employment. Highly skewed density measures were transformed, and all six measures were standardized so that variables measured in different units contributed comparably.
 
 The raw distance-to-transit measure was not used because 365 block groups contain the EPA code for no reported transit coverage. Instead, the analysis used the EPA's ranked transit-access measure, which explicitly gives unserved areas the lowest rank. The percentage of households without a vehicle was excluded when creating the neighborhood groups and was examined afterward. This keeps vehicle availability independent from the characteristics used to form the groups.
