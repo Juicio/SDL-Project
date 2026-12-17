@@ -1143,6 +1143,14 @@ print(final_figure)
 
 The car ownership and job accessibility figure visualizes transit equity between the two states by cross referencing percentage of households with no car against the functional transit supply (the number of regional jobs accessible via transit) (Figure \@ref(fig:spatial-mismatch)). Critical transit deserts are the bright red blocks with high proportion of zero car households as well as low amounts of transit accessible jobs. In Council Bluffs, these areas are neighborhoods bordering the river. In Omaha there are some of these in portions of north and south Omaha. Residents living in this area face significant structural challenges by not owning a vehicle. In contrast the dark red can be seen along Omahas Dodge street and represents those that have low car ownership but have a high amount of jobs accessible via transit. This means those without cars in these areas have alternative ways of accessing job opportunities. There are very little blocks of this color in Council Bluffs who lack transit options to buffer the effects of low car ownership.  
 
+## Omaha Streetcar Project-Area Overlap
+
+We compared the county’s streetcar project-area boundary with our neighborhood map to see whether the project overlaps places with limited transit access or mostly passes through places that are already better served. We also examined how common it was for households in the overlapping census block groups to have no vehicle.
+
+The project area overlaps 24 census block groups, 23 of which are in our two better-served neighborhood types. The only transit-poor mixed-use block group overlaps by about 5% of its area. When we counted only block groups with at least 10% of their area inside the project boundary, all 20 were in the two better-served types.
+
+Across those 20 block groups, 16.5% of households had no vehicle, compared with 7.2% across Douglas County in the same dataset. Better connections within the corridor could matter for these households, even though the project area overlaps few of the transit-poor neighborhoods we identified. These figures describe entire block groups, and the overlap does not show who can walk to a streetcar stop or how much their transit access might improve.
+
 # Conclusion
 
 Addressing the transit gap is essential for building a more equitable and accessible transportation network in the Omaha-Council Bluffs metropolitan area. Our research confirms that auto dependency across Douglas, Sarpy, and Pottawattamie counties is heavily dictated by built environment indicators, leaving low-income populations in transit-poor neighborhoods disproportionately burdened by vehicle ownership costs. Bridging these spatial disparities requires both targeted policy intervention and actionable analytical tools.
