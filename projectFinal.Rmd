@@ -1155,6 +1155,12 @@ The project area overlaps 24 census block groups, 23 of which are in our two bet
 
 Across those 20 block groups, 16.5% of households had no vehicle, compared with 7.2% across Douglas County. Better connections within the corridor could matter for these households, even though the project area overlaps few of the transit-poor neighborhoods we identified. These figures describe entire block groups and the overlap does not show who can walk to a streetcar stop or how much their transit access might improve. Therefore, we cannot conclude at this time what impact the streetcar will have on transit equity. The project-area overlap, however, does suggest that the streetcar is unlikely to directly address the transit gap we identified in our neighborhood analysis. Further analysis and modeling of the streetcar’s route, stops, and ridership once it is operational will be needed to determine whether it will improve transit access for households without vehicles.
 
+Building on the neighborhood overlap analysis, we also examined whether the Omaha streetcar project area overlaps the 47 block groups identified as potential employment accessibility gaps. None of these block groups overlapped the project boundary, supporting the finding that the streetcar is primarily concentrated in areas with relatively better transit access. While the streetcar may improve connections within these areas, further analysis of planned stops, connecting bus routes, and travel times is needed to determine whether it could improve employment accessibility for underserved neighborhoods.
+
+```{r streetcar-employment-overlap, echo=FALSE, out.width="95%", fig.cap="Omaha streetcar project area and the 47 potential employment accessibility gaps."}
+knitr::include_graphics("abhijith/streetcar/figures/03_streetcar_gap_map.png")
+```
+
 # Conclusion
 
 Addressing the transit gap is essential for building a more equitable and accessible transportation network in the Omaha-Council Bluffs metropolitan area. Our research confirms that auto dependency across Douglas, Sarpy, and Pottawattamie counties is heavily dictated by built environment indicators, leaving low-income populations in transit-poor neighborhoods disproportionately burdened by vehicle ownership costs. Bridging these spatial disparities requires both targeted policy intervention and actionable analytical tools.
