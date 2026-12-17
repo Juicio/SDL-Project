@@ -127,6 +127,8 @@ It should be noted that the SLD makes use of sentinel values for missing data. F
 
 # Methods
 
+
+
 ## K-Clustering Neighborhood Archetypes
 
 The analysis classified 727 census block groups in Douglas and Sarpy Counties in Nebraska and Pottawattamie County in Iowa. Six measures from the U.S. Environmental Protection Agency's Smart Location Database were used: population density, employment density, the balance between employment and households, street-intersection density, transit access, and automobile access to regional employment. Highly skewed density measures were transformed, and all six measures were standardized so that variables measured in different units contributed comparably.
@@ -1145,11 +1147,13 @@ The car ownership and job accessibility figure visualizes transit equity between
 
 ## Omaha Streetcar Project-Area Overlap
 
+Upon conclusion of these primary analyses, we further questioned what impact the upcoming Omaha streetcar project might have on transit equity. The project is planned to run along a 3.9-mile corridor from the Old Market to the University of Nebraska Medical Center with 14 stops along the route. While controversial due to its origin, cost, and disruption to traffic, the streetcar will provide free transit to those who live, work, or visit along the corridor.
+
 We compared the county’s streetcar project-area boundary with our neighborhood map to see whether the project overlaps places with limited transit access or mostly passes through places that are already better served. We also examined how common it was for households in the overlapping census block groups to have no vehicle.
 
 The project area overlaps 24 census block groups, 23 of which are in our two better-served neighborhood types. The only transit-poor mixed-use block group overlaps by about 5% of its area. When we counted only block groups with at least 10% of their area inside the project boundary, all 20 were in the two better-served types.
 
-Across those 20 block groups, 16.5% of households had no vehicle, compared with 7.2% across Douglas County in the same dataset. Better connections within the corridor could matter for these households, even though the project area overlaps few of the transit-poor neighborhoods we identified. These figures describe entire block groups, and the overlap does not show who can walk to a streetcar stop or how much their transit access might improve.
+Across those 20 block groups, 16.5% of households had no vehicle, compared with 7.2% across Douglas County. Better connections within the corridor could matter for these households, even though the project area overlaps few of the transit-poor neighborhoods we identified. These figures describe entire block groups and the overlap does not show who can walk to a streetcar stop or how much their transit access might improve. Therefore, we cannot conclude at this time what impact the streetcar will have on transit equity. The project-area overlap, however, does suggest that the streetcar is unlikely to directly address the transit gap we identified in our neighborhood analysis. Further analysis and modeling of the streetcar’s route, stops, and ridership once it is operational will be needed to determine whether it will improve transit access for households without vehicles.
 
 # Conclusion
 
