@@ -1182,3 +1182,220 @@ All reports, code, and datasets can be found at:
 https://github.com/Juicio/SDL-Project
 
 # References
+
+::: {#refs}
+:::
+
+# (APPENDIX) Appendix {-}
+
+# Smart Location Database Reference Maps {#appendix-maps}
+
+This appendix maps the major Smart Location Database (SLD) variables across the Omaha-Council Bluffs study area as a visual reference for the analyses in the main report. The maps are organized around the "Five Ds" of the built environment that structure the SLD: Density, Diversity, Design, Distance to Transit, and Destination Accessibility. They are followed by two composite and outcome measures, the National Walkability Index and the share of households without a vehicle. Every map uses the same geographic extent and 2010 Census block group boundaries so that patterns can be compared directly from one map to the next.
+
+The maps show the SLD values as published, without the recoding used in individual analyses. Block groups shown in grey have no value for that variable. In most cases this means the EPA assigned its no-data code of -99999, for example where a block group lies beyond three-quarters of a mile from a transit stop or outside transit schedule (GTFS) coverage. Grey therefore indicates missing data, not a value of zero. Strongly skewed variables are displayed on a logarithmic color scale so that differences among lower-value block groups remain visible; this is noted in each caption.
+
+```{r appendix-setup, include=FALSE}
+library(data.table)
+library(tidyverse)
+library(sf)
+library(tigris)
+
+options(tigris_class = "sf", tigris_use_cache = TRUE)
+
+# Appendix figure defaults: smaller maps that stay where they are placed
+# (fig.pos = "H" stops LaTeX from floating them onto their own pages)
+knitr::opts_chunk$set(
+  fig.width  = 6.5,
+  fig.height = 4.5,
+  out.width  = "65%",
+  fig.align  = "center",
+  fig.pos    = "H"
+)
+
+# 2010 block group boundaries for Douglas and Sarpy (NE) and Pottawattamie (IA)
+appx_ne <- block_groups(state = "NE", county = c("Douglas", "Sarpy"), year = 2010, cb = TRUE)
+appx_ia <- block_groups(state = "IA", county = "Pottawattamie", year = 2010, cb = TRUE)
+
+appx_shapes <- rbind(appx_ne, appx_ia) %>%
+  mutate(GEOID = str_extract(GEO_ID, "\\d{12}$")) %>%
+  select(GEOID)
+
+# Variables mapped in this appendix
+appx_vars <- c(
+  "D1A", "D1B", "D1C",                 # Density
+  "D2A_JPHH", "D2A_EPHHM", "D2B_E8MIX", # Diversity
+  "D3A", "D3B",                        # Design
+  "D4A", "D4C", "D4D",                 # Distance to transit
+  "D5AR", "D5BR", "D5CRI", "D5DRI",    # Destination accessibility
+  "NatWalkInd", "Pct_AO0"              # Composite and outcome
+)
+
+# Read the study-area extract and build the 12-digit GEOID
+appx_dt <- fread("EPA_SDL_OmahaCouncilBluffs.csv", colClasses = "character")
+
+appx_dt[, GEOID := paste0(
+  str_pad(STATEFP, 2, "left", "0"),
+  str_pad(COUNTYFP, 3, "left", "0"),
+  str_pad(TRACTCE, 6, "left", "0"),
+  str_pad(BLKGRPCE, 1, "left", "0")
+)]
+
+# Keep available variables, convert to numeric, and treat negative
+# SLD sentinel values (e.g., -99999) as missing
+appx_data <- as_tibble(appx_dt) %>%
+  select(GEOID, any_of(appx_vars)) %>%
+  mutate(across(-GEOID, as.numeric)) %>%
+  mutate(across(-GEOID, ~ if_else(.x < 0, NA_real_, .x)))
+
+appx_sf <- appx_shapes %>%
+  inner_join(appx_data, by = "GEOID")
+
+# Shared map helper: same extent and styling for every appendix map.
+# Extra arguments (palette option, log transform, breaks, labels, direction)
+# are passed to scale_fill_viridis_c(). If a variable is not in the extract,
+# no map is drawn.
+appx_map <- function(var, legend_name, ...) {
+  if (!var %in% names(appx_sf)) return(invisible(NULL))
+
+  ggplot(appx_sf) +
+    geom_sf(aes(fill = .data[[var]]), color = "white", linewidth = 0.05) +
+    scale_fill_viridis_c(name = legend_name, na.value = "grey85", ...) +
+    coord_sf(
+      crs  = 4326,
+      xlim = c(-96.35, -95.75),
+      ylim = c(41.00, 41.40)
+    ) +
+    theme_void(base_size = 11) +
+    theme(
+      legend.position = "right",
+      legend.title    = element_text(size = 9, face = "bold"),
+      legend.text     = element_text(size = 8)
+    )
+}
+```
+
+## Density (D1)
+
+Density measures describe how intensively land is used for housing, population, and employment. All three are calculated per acre of unprotected land, which excludes parks, water, and other protected areas.
+
+```{r appx-d1a, echo=FALSE, fig.cap="Gross residential density (D1A): housing units per acre of unprotected land, shown on a logarithmic color scale."}
+appx_map("D1A", "Housing Units\nper Acre",
+         option = "viridis", trans = "log1p",
+         breaks = c(0, 1, 2, 5, 10, 20),
+         labels = scales::label_comma())
+```
+
+```{r appx-d1b, echo=FALSE, fig.cap="Gross population density (D1B): people per acre of unprotected land, shown on a logarithmic color scale."}
+appx_map("D1B", "People\nper Acre",
+         option = "viridis", trans = "log1p",
+         breaks = c(0, 1, 5, 10, 25, 50),
+         labels = scales::label_comma())
+```
+
+```{r appx-d1c, echo=FALSE, fig.cap="Gross employment density (D1C): jobs per acre of unprotected land, shown on a logarithmic color scale."}
+appx_map("D1C", "Jobs\nper Acre",
+         option = "viridis", trans = "log1p",
+         breaks = c(0, 1, 5, 25, 100, 500),
+         labels = scales::label_comma())
+```
+
+## Diversity (D2)
+
+Diversity measures describe how jobs and housing are mixed within each block group. A balanced mix places daily destinations closer to where people live.
+
+```{r appx-d2a-jphh, echo=FALSE, fig.cap="Jobs-to-household ratio (D2A\\_JPHH): total employment divided by the number of households in the block group, shown on a logarithmic color scale. Values near 1 indicate a balance of jobs and households; very high values indicate employment centers with few residents."}
+appx_map("D2A_JPHH", "Jobs per\nHousehold",
+         option = "plasma", trans = "log1p",
+         breaks = c(0, 0.5, 1, 5, 25, 100, 300),
+         labels = scales::label_comma())
+```
+
+```{r appx-d2a-ephhm, echo=FALSE, fig.cap="Employment and household entropy (D2A\\_EPHHM): an index from 0 to 1 measuring how evenly households and five categories of employment are mixed within the block group. Higher values indicate a more even mix of residential and employment activity."}
+appx_map("D2A_EPHHM", "Employment &\nHousehold\nEntropy",
+         option = "plasma", limits = c(0, 1))
+```
+
+```{r appx-d2b-e8mix, echo=FALSE, fig.cap="Eight-tier employment entropy (D2B\\_E8MIX): an index from 0 to 1 measuring how evenly jobs are spread across eight employment categories within the block group. Higher values indicate a more diverse employment base; block groups with no jobs have no value."}
+appx_map("D2B_E8MIX", "Employment\nEntropy",
+         option = "plasma", limits = c(0, 1))
+```
+
+## Design (D3)
+
+Design measures describe the street network. Denser, more connected networks shorten walking routes and make walking and transit more practical.
+
+```{r appx-d3a, echo=FALSE, fig.cap="Total street network density (D3A): miles of street facilities per square mile of land area. Higher values indicate a denser street network."}
+appx_map("D3A", "Street Miles\nper Sq. Mile",
+         option = "cividis",
+         labels = scales::label_comma())
+```
+
+```{r appx-d3b, echo=FALSE, fig.cap="Weighted street intersection density (D3B): intersections per square mile, excluding auto-oriented intersections and giving three-way intersections less weight than four-way intersections. Higher values indicate a more connected, pedestrian-oriented street grid."}
+appx_map("D3B", "Intersections\nper Sq. Mile",
+         option = "cividis",
+         labels = scales::label_comma())
+```
+
+## Distance to Transit (D4)
+
+Transit measures describe how close residents are to a transit stop and how much scheduled service is available nearby. These values are derived from transit schedule (GTFS) data.
+
+```{r appx-d4a, echo=FALSE, fig.cap="Distance to the nearest transit stop (D4A): meters from the population-weighted block group centroid to the nearest stop. Darker colors indicate closer stops. Grey block groups have no value because they are more than three-quarters of a mile from a stop or lack transit schedule coverage; these were recoded to 3,000 meters in the predictive and comparison analyses."}
+appx_map("D4A", "Distance to\nTransit (m)",
+         option = "magma", direction = -1,
+         labels = scales::label_comma())
+```
+
+```{r appx-d4c, echo=FALSE, fig.cap="Peak-period transit frequency (D4C): aggregate transit service per hour within a quarter mile of the block group during the weekday evening peak. Higher values indicate more frequent nearby service. Grey block groups have no value."}
+appx_map("D4C", "Peak Service\nper Hour",
+         option = "magma",
+         labels = scales::label_comma())
+```
+
+```{r appx-d4d, echo=FALSE, fig.cap="Transit service density (D4D): peak-period transit frequency (D4C) per square mile of land, shown on a logarithmic color scale. Grey block groups have no value."}
+appx_map("D4D", "Service per\nSq. Mile",
+         option = "magma", trans = "log1p",
+         breaks = c(0, 10, 50, 100, 500, 1000),
+         labels = scales::label_comma())
+```
+
+## Destination Accessibility (D5)
+
+Destination accessibility measures describe how many regional jobs can be reached within a 45-minute trip. Counts are weighted by travel time, so nearer jobs count more than distant ones.
+
+```{r appx-d5ar, echo=FALSE, fig.cap="Jobs accessible by automobile (D5AR): travel-time-weighted number of jobs reachable within a 45-minute drive."}
+appx_map("D5AR", "Jobs Within\n45 min (Auto)",
+         option = "mako",
+         labels = scales::label_comma())
+```
+
+```{r appx-d5br, echo=FALSE, fig.cap="Jobs accessible by transit (D5BR): travel-time-weighted number of jobs reachable within a 45-minute transit commute, including walking time, based on transit schedule data. Grey block groups have no value because they lack transit schedule coverage or exceed the walking-distance threshold; missing values do not necessarily mean that no transit service exists."}
+appx_map("D5BR", "Jobs Within\n45 min (Transit)",
+         option = "mako",
+         labels = scales::label_comma())
+```
+
+```{r appx-d5cri, echo=FALSE, fig.cap="Regional centrality index by automobile (D5CRI): each block group's automobile job accessibility relative to the highest value in the metropolitan area, on a scale from 0 to 1. Values near 1 indicate the most centrally located block groups for reaching regional jobs by car."}
+appx_map("D5CRI", "Auto\nCentrality\n(0-1)",
+         option = "mako", limits = c(0, 1))
+```
+
+```{r appx-d5dri, echo=FALSE, fig.cap="Regional centrality index by transit (D5DRI): each block group's transit job accessibility relative to the highest value in the metropolitan area, on a scale from 0 to 1. Grey block groups have no value because they lack transit schedule coverage."}
+appx_map("D5DRI", "Transit\nCentrality\n(0-1)",
+         option = "mako", limits = c(0, 1))
+```
+
+## Composite and Outcome Measures
+
+The National Walkability Index combines several of the measures above into a single score, and the share of zero-vehicle households is the outcome most closely tied to transit dependence in this study.
+
+```{r appx-natwalk, echo=FALSE, fig.cap="National Walkability Index (NatWalkInd): a composite score from 1 (least walkable) to 20 (most walkable), calculated from ranked values of employment and household mix (D2A\\_EPHHM), employment mix (D2B\\_E8MIX), intersection density (D3B), and distance to transit (D4A)."}
+appx_map("NatWalkInd", "Walkability\nIndex (1-20)",
+         option = "inferno", limits = c(1, 20))
+```
+
+```{r appx-pct-ao0, echo=FALSE, fig.cap="Share of households without a vehicle (Pct\\_AO0). Higher values indicate block groups where more households depend on walking, transit, or other non-automobile travel."}
+appx_map("Pct_AO0", "Zero-Vehicle\nHouseholds",
+         option = "inferno",
+         labels = scales::label_percent(accuracy = 1))
+```
