@@ -127,7 +127,15 @@ It should be noted that the SLD makes use of sentinel values for missing data. F
 
 # Methods
 
+Each of the four research questions calls for a different kind of analysis. Therefore, a different method was matched to each one. All four use the same three-county census blocks of the Smart Location Database, which keeps the results comparable..
 
+The first question asks whether neighborhoods fall into distinct types. Since no predefined neighborhood labels exist, an unsupervised method is needed for analysis. K-means clustering sorts block groups into clusters based on how similar they are across several built-environment measures. This reveals neighborhood archetypes directly from the data.
+
+The second question asks which neighborhood characteristics predict household vehicle ownership. This is a supervised prediction problem with a numerical outcome so regression models are used. A linear regression provides an interpretable baseline. Random Forest and XGBoost capture nonlinear relationships and threshold effects such as a walking distance beyond which transit stops being practical. Comparing the three with spatial cross-validation identifies the model that generalizes best to unseen neighborhoods. Its feature importance and partial dependence results show which factors matter and where.
+
+The third question asks whether neighborhoods with many car-free households can reach jobs by transit. This question concerns the alignment of need and access rather than prediction, so a descriptive screening approach is used. Rank correlations and group comparisons summarize the overall relationship. A two-condition screen flags individual block groups where need is high but access is low.
+
+The fourth question asks whether transit access differs between Omaha and Council Bluffs. This is a two-group comparison. Since built-environment measures are typically skewed rather than normally distributed, nonparametric Mann-Whitney U tests are used with a Bonferroni correction for multiple tests and Cliff's delta to measure the size of each difference. Bivariate mapping then shows where differences in need and access occur.
 
 ## K-Clustering Neighborhood Archetypes
 
@@ -759,7 +767,6 @@ ggplot(pdp_d4a, aes(x = var_val, y = yhat)) +
   geom_point(color = "#2b5c8f", size = 3) +
   scale_x_continuous(labels = scales::label_comma(), breaks = seq(0, 3000, by = 500)) +
   labs(
-    title    = "Partial Dependence of Distance to Nearest Transit Stop",
     x        = "Distance to Nearest Transit Stop (Meters)",
     y        = "Predicted Avg Vehicles per Household"
   ) +
@@ -1147,6 +1154,10 @@ The car ownership and job accessibility figure visualizes transit equity between
 
 ## Omaha Streetcar Project-Area Overlap
 
+```{r streetcar-employment-overlap, echo=FALSE, out.width="95%", fig.cap="Omaha streetcar Area of Interest (AOI) showing the neighborhoods impacted by the new streetcar 3.9-mile cooridor. The red areas show the areas with potential unemployment-access issues.", fig.align="center"}
+knitr::include_graphics("abhijith/streetcar/figures/04_corridor_closeup.png")
+```
+
 Upon conclusion of these primary analyses, we further questioned what impact the upcoming Omaha streetcar project might have on transit equity. The project is planned to run along a 3.9-mile corridor from the Old Market to the University of Nebraska Medical Center with 14 stops along the route. While controversial due to its origin, cost, and disruption to traffic, the streetcar will provide free transit to those who live, work, or visit along the corridor.
 
 We compared the county’s streetcar project-area boundary with our neighborhood map to see whether the project overlaps places with limited transit access or mostly passes through places that are already better served. We also examined how common it was for households in the overlapping census block groups to have no vehicle.
@@ -1154,12 +1165,6 @@ We compared the county’s streetcar project-area boundary with our neighborhood
 The project area overlaps 24 census block groups, 23 of which are in our two better-served neighborhood types. The only transit-poor mixed-use block group overlaps by about 5% of its area. When we counted only block groups with at least 10% of their area inside the project boundary, all 20 were in the two better-served types.
 
 Across those 20 block groups, 16.5% of households had no vehicle, compared with 7.2% across Douglas County. Better connections within the corridor could matter for these households, even though the project area overlaps few of the transit-poor neighborhoods we identified. These figures describe entire block groups and the overlap does not show who can walk to a streetcar stop or how much their transit access might improve. Therefore, we cannot conclude at this time what impact the streetcar will have on transit equity. The project-area overlap, however, does suggest that the streetcar is unlikely to directly address the transit gap we identified in our neighborhood analysis. Further analysis and modeling of the streetcar’s route, stops, and ridership once it is operational will be needed to determine whether it will improve transit access for households without vehicles.
-
-Building on the neighborhood overlap analysis, we also examined whether the Omaha streetcar project area overlaps the 47 block groups identified as potential employment accessibility gaps. None of these block groups overlapped the project boundary, supporting the finding that the streetcar is primarily concentrated in areas with relatively better transit access. While the streetcar may improve connections within these areas, further analysis of planned stops, connecting bus routes, and travel times is needed to determine whether it could improve employment accessibility for underserved neighborhoods.
-
-```{r streetcar-employment-overlap, echo=FALSE, out.width="95%", fig.cap="Omaha streetcar project area and the 47 potential employment accessibility gaps."}
-knitr::include_graphics("abhijith/streetcar/figures/03_streetcar_gap_map.png")
-```
 
 # Conclusion
 
