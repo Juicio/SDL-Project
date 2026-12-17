@@ -85,7 +85,7 @@ The Omaha-Council Bluffs metropolitan region has historically evolved around low
 
 This study investigates the transit gap in the Omaha-Council Bluffs metropolitan area through four distinct analytical lenses: 1) Clustering neighborhoods into archetypes; 2) Determining drivers of auto dependence through prediction models; 3) Evaluating employment access; and 4) comparing the differences between Omaha and Council Bluffs. The intention is to better understand the transit gap, identify the areas it impacts the most, and make strategic policy recommendations for city planners and regional managers such as the Metropolitan Area Planning Agency (MAPA) and Metro Transit.
 
-The paper is divided into the following sections: a description of the Smart Location Database used for analysis; Methods defining experimental and statistical models; Results stating the findings, their significance, and policy recommendations; a Conclusion; and a Final Project Outline detailing how to further discovery and tools creation.
+The paper is divided into the following sections: a description of the Smart Location Database used for analysis; Methods defining experimental and statistical models; Results stating the findings, their significance, and policy recommendations; a Conclusion; an Interactive Shiny Dashboard for exploring the data; a Reference section; and an Appendix with additional figures.
 
 # Smart Location Database
 
@@ -525,7 +525,7 @@ normality_table <- clean_data %>%
 
 Can census block groups in the Omaha-Council Bluffs region be organized into useful neighborhood types based on density, land-use mix, street connectivity, transit access, and employment accessibility? Once these neighborhood types are identified, where are they located, how does vehicle availability differ among them, and how can the results help planners identify different transportation needs across the region?
 
-```{r archetypes-map, echo=FALSE, fig.align="center", out.width="100%",fig.cap="Five neighborhood archetypes across the three-county Omaha-Council Bluffs study area."}
+```{r archetypes-map, echo=FALSE, fig.align="center", out.width="70%", fig.pos="H", fig.cap="Five neighborhood archetypes across the three-county Omaha-Council Bluffs study area."}
 knitr::include_graphics("adithya/results/neighborhood_archetype_map_revised.png")
 ```
 
@@ -1188,6 +1188,19 @@ To address these disparities, Metro Transit and regional planning agencies shoul
 
 Statistical analysis of the differences between Omaha and Council Bluffs demonstrated that transit equity is split at the Nebraska-Iowa state border. While Omaha has walkable spaces and access to public transit, Council Bluffs residents experience deficits. Council Bluffs features challenges associated with automotive oriented urban design. This can be observed in the poor transit system that cuts off residents from job opportunities. Funding a greater number of transit lines within the Council Bluffs metropolitan area would aid in reducing inequality between the states. Establishing bi-state cooperation would also allow for more effective transition between Omaha and Council Bluffs transit systems, as well as a unified fare structure.  
 
+# Interactive Dashboard
+
+```{r shiny-dashboard, echo=FALSE, out.width="90%", fig.cap="Screenshot of the interactive shiny dashboard showing the National Walkability Index for the Omaha-Council Bluffs metro area.", fig.align="center"}
+knitr::include_graphics("shinyDashboard.png")
+```
+
+The maps and figures in this report are static, so they can show regional patterns but not the details of individual neighborhoods. To make our results easier to explore, we built an interactive Shiny dashboard that presents the Smart Location Database and our findings for the Omaha-Council Bluffs region. The dashboard is intended for planners, agency staff, and residents who want to look up conditions in a specific block group, such as one of the 47 flagged transit-gap candidates or the area around 72nd and Center Streets rather than rely on regional summaries alone.
+
+The dashboard is organized into three parts. Each is selected from a menu in the sidebar. The first presents preliminary exploratory maps of walkability, street connectivity, the jobs-to-housing balance, distance to transit, and zero-vehicle households. The second is organized around the Five Ds, pairing maps of density, diversity, design, distance to transit, and destination accessibility with the related figures from our analyses. This includes the neighborhood archetypes and the partial dependence plots. The third presents synthesis results: the car ownership gap map, the bivariate map of transit need and access, the Random Forest feature importance, and the Omaha-Council Bluffs comparison. Maps can be zoomed and panned, and hovering over a block group shows its identifier, jurisdiction, and value for the selected measure. Each figure is accompanied by a short description of what it shows and how it relates to our findings. 
+
+The dashboard is available at: https://01a281da-bee9-bc35-5d4c-4a16cbf9f371.share.connect.posit.cloud/
+
+
 # Code Availability
 
 All reports, code, and datasets can be found at:
@@ -1203,9 +1216,9 @@ https://github.com/Juicio/SDL-Project
 
 # Smart Location Database Reference Maps {#appendix-maps}
 
-This appendix maps the major Smart Location Database (SLD) variables across the Omaha-Council Bluffs study area as a visual reference for the analyses in the main report. The maps are organized around the "Five Ds" of the built environment that structure the SLD: Density, Diversity, Design, Distance to Transit, and Destination Accessibility. They are followed by two composite and outcome measures, the National Walkability Index and the share of households without a vehicle. Every map uses the same geographic extent and 2010 Census block group boundaries so that patterns can be compared directly from one map to the next.
+This appendix maps the major Smart Location Database variables across the Omaha-Council Bluffs study area as a visual reference for the analyses in the main report. The maps are organized around the "Five Ds" of the built environment that structure the SLD: Density, Diversity, Design, Distance to Transit, and Destination Accessibility. They are followed by two composite and outcome measures, the National Walkability Index and the share of households without a vehicle. Every map uses the same geographic extent and 2010 Census block group boundaries so that patterns can be compared directly from one map to the next.
 
-The maps show the SLD values as published, without the recoding used in individual analyses. Block groups shown in grey have no value for that variable. In most cases this means the EPA assigned its no-data code of -99999, for example where a block group lies beyond three-quarters of a mile from a transit stop or outside transit schedule (GTFS) coverage. Grey therefore indicates missing data, not a value of zero. Strongly skewed variables are displayed on a logarithmic color scale so that differences among lower-value block groups remain visible; this is noted in each caption.
+The maps show the SLD values as published, without the recoding used in individual analyses. Block groups shown in grey have no value for that variable. In most cases, this means the EPA assigned its no-data code of -99999, for example where a block group lies beyond three-quarters of a mile from a transit stop or outside transit schedule (GTFS) coverage. Grey therefore indicates missing data and not a value of zero. Strongly skewed variables are displayed on a logarithmic color scale so that differences among lower-value block groups remain visible.
 
 ```{r appendix-setup, include=FALSE}
 library(data.table)
@@ -1316,7 +1329,7 @@ appx_map("D1C", "Jobs\nper Acre",
 
 Diversity measures describe how jobs and housing are mixed within each block group. A balanced mix places daily destinations closer to where people live.
 
-```{r appx-d2a-jphh, echo=FALSE, fig.cap="Jobs-to-household ratio (D2A\\_JPHH): total employment divided by the number of households in the block group, shown on a logarithmic color scale. Values near 1 indicate a balance of jobs and households; very high values indicate employment centers with few residents."}
+```{r appx-d2a-jphh, echo=FALSE, fig.cap="Jobs-to-household ratio (D2A\\_JPHH): total employment divided by the number of households in the block group, shown on a logarithmic color scale. Values near 1 indicate a balance of jobs and households while very high values indicate employment centers with few residents."}
 appx_map("D2A_JPHH", "Jobs per\nHousehold",
          option = "plasma", trans = "log1p",
          breaks = c(0, 0.5, 1, 5, 25, 100, 300),
@@ -1328,14 +1341,14 @@ appx_map("D2A_EPHHM", "Employment &\nHousehold\nEntropy",
          option = "plasma", limits = c(0, 1))
 ```
 
-```{r appx-d2b-e8mix, echo=FALSE, fig.cap="Eight-tier employment entropy (D2B\\_E8MIX): an index from 0 to 1 measuring how evenly jobs are spread across eight employment categories within the block group. Higher values indicate a more diverse employment base; block groups with no jobs have no value."}
+```{r appx-d2b-e8mix, echo=FALSE, fig.cap="Eight-tier employment entropy (D2B\\_E8MIX): an index from 0 to 1 measuring how evenly jobs are spread across eight employment categories within the block group. Higher values indicate a more diverse employment base while block groups with no jobs have no value."}
 appx_map("D2B_E8MIX", "Employment\nEntropy",
          option = "plasma", limits = c(0, 1))
 ```
 
 ## Design (D3)
 
-Design measures describe the street network. Denser, more connected networks shorten walking routes and make walking and transit more practical.
+Design measures describe the street network. Denser and more connected networks shorten walking routes and make walking and transit more practical.
 
 ```{r appx-d3a, echo=FALSE, fig.cap="Total street network density (D3A): miles of street facilities per square mile of land area. Higher values indicate a denser street network."}
 appx_map("D3A", "Street Miles\nper Sq. Mile",
@@ -1343,7 +1356,7 @@ appx_map("D3A", "Street Miles\nper Sq. Mile",
          labels = scales::label_comma())
 ```
 
-```{r appx-d3b, echo=FALSE, fig.cap="Weighted street intersection density (D3B): intersections per square mile, excluding auto-oriented intersections and giving three-way intersections less weight than four-way intersections. Higher values indicate a more connected, pedestrian-oriented street grid."}
+```{r appx-d3b, echo=FALSE, fig.cap="Weighted street intersection density (D3B): intersections per square mile, excluding auto-oriented intersections and giving three-way intersections less weight than four-way intersections. Higher values indicate a more connected and pedestrian-oriented street grid."}
 appx_map("D3B", "Intersections\nper Sq. Mile",
          option = "cividis",
          labels = scales::label_comma())
@@ -1353,7 +1366,7 @@ appx_map("D3B", "Intersections\nper Sq. Mile",
 
 Transit measures describe how close residents are to a transit stop and how much scheduled service is available nearby. These values are derived from transit schedule (GTFS) data.
 
-```{r appx-d4a, echo=FALSE, fig.cap="Distance to the nearest transit stop (D4A): meters from the population-weighted block group centroid to the nearest stop. Darker colors indicate closer stops. Grey block groups have no value because they are more than three-quarters of a mile from a stop or lack transit schedule coverage; these were recoded to 3,000 meters in the predictive and comparison analyses."}
+```{r appx-d4a, echo=FALSE, fig.cap="Distance to the nearest transit stop (D4A): meters from the population-weighted block group centroid to the nearest stop. Darker colors indicate closer stops. Grey block groups have no value because they are more than three-quarters of a mile from a stop or lack transit schedule coverage. These were recoded to 3,000 meters in the predictive and comparison analyses."}
 appx_map("D4A", "Distance to\nTransit (m)",
          option = "magma", direction = -1,
          labels = scales::label_comma())
@@ -1374,7 +1387,7 @@ appx_map("D4D", "Service per\nSq. Mile",
 
 ## Destination Accessibility (D5)
 
-Destination accessibility measures describe how many regional jobs can be reached within a 45-minute trip. Counts are weighted by travel time, so nearer jobs count more than distant ones.
+Destination accessibility measures describe how many regional jobs can be reached within a 45-minute trip. Counts are weighted by travel time so that nearer jobs count more than distant ones.
 
 ```{r appx-d5ar, echo=FALSE, fig.cap="Jobs accessible by automobile (D5AR): travel-time-weighted number of jobs reachable within a 45-minute drive."}
 appx_map("D5AR", "Jobs Within\n45 min (Auto)",
@@ -1382,7 +1395,7 @@ appx_map("D5AR", "Jobs Within\n45 min (Auto)",
          labels = scales::label_comma())
 ```
 
-```{r appx-d5br, echo=FALSE, fig.cap="Jobs accessible by transit (D5BR): travel-time-weighted number of jobs reachable within a 45-minute transit commute, including walking time, based on transit schedule data. Grey block groups have no value because they lack transit schedule coverage or exceed the walking-distance threshold; missing values do not necessarily mean that no transit service exists."}
+```{r appx-d5br, echo=FALSE, fig.cap="Jobs accessible by transit (D5BR): travel-time-weighted number of jobs reachable within a 45-minute transit commute, including walking time, based on transit schedule data. Grey block groups have no value because they lack transit schedule coverage or exceed the walking-distance threshold. Missing values do not necessarily mean that no transit service exists."}
 appx_map("D5BR", "Jobs Within\n45 min (Transit)",
          option = "mako",
          labels = scales::label_comma())
