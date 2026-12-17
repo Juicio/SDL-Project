@@ -524,7 +524,7 @@ normality_table <- clean_data %>%
 Can census block groups in the Omaha-Council Bluffs region be organized into useful neighborhood types based on density, land-use mix, street connectivity, transit access, and employment accessibility? Once these neighborhood types are identified, where are they located, how does vehicle availability differ among them, and how can the results help planners identify different transportation needs across the region?
 
 ```{r archetypes-map, echo=FALSE, fig.align="center", out.width="100%",fig.cap="Five neighborhood archetypes across the three-county Omaha-Council Bluffs study area."}
-knitr::include_graphics("adithya/neighborhood_archetype_map.png")
+knitr::include_graphics("adithya/results/neighborhood_archetype_map_revised.png")
 ```
 
 The map turns six separate neighborhood measures into a geographic planning story (Figure \@ref(fig:archetypes-map)). Low-density peripheral areas dominate the outer portions of the study region, while transit-accessible mixed-use centers and transit-served residential areas are concentrated in the developed urban core. Auto-oriented residential areas and transit-poor mixed-use areas form important transition zones between these conditions. Transportation needs therefore do not follow city or county boundaries neatly; several neighborhood contexts occur within the same jurisdiction.
@@ -533,7 +533,7 @@ This matters because a single regional strategy would treat unlike places as tho
 
 **What distinguishes the five neighborhood types**
 ```{r neighborhood-distinguishes, echo=FALSE, fig.align="center", out.width="100%", fig.cap="Characteristics distinguishing the five neighborhood archetypes. Values above zero indicate that a neighborhood type is above the regional average for that characteristic; values below zero indicate that it is below the regional average."}
-knitr::include_graphics("adithya/results/cluster_profiles_zscore.png")
+knitr::include_graphics("adithya/results/cluster_profiles_zscore_revised_report.png")
 ```
 
 The five types have different planning implications (Figure \@ref(fig:neighborhood-distinguishes)):
@@ -549,7 +549,7 @@ These classifications help planners identify locations for more detailed investi
 **Vehicle availability differs across neighborhood contexts**
 
 ```{r vehicle-availability, echo=FALSE, fig.align="center", out.width="100%", fig.cap="Distribution of the share of households without a vehicle in each neighborhood archetype. The highest typical shares occur in the two types with stronger transit access."}
-knitr::include_graphics("adithya/results/zero_car_households_by_cluster.png")
+knitr::include_graphics("adithya/results/zero_car_households_by_cluster_revised.png")
 ```
 
 Households without vehicles are not distributed evenly across the five neighborhood types. Transit-accessible mixed-use centers have the largest average share of households without a vehicle, approximately 9.7%, followed by transit-served residential areas at approximately 8.3%. The corresponding averages are approximately 4.8% in transit-poor mixed-use areas, 3.2% in auto-oriented residential areas, and 2.8% in low-density peripheral areas (Figure \@ref(fig:vehicle-availability)).
