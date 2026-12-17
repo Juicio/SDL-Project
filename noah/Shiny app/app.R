@@ -181,33 +181,39 @@ figures_catalog <- list(
   "eda1_walk" = list(
     type = "map", var = "NatWalkInd", title = "1. EDA — National Walkability Index (1–20)",
     pal_type = "num", colors = viridisLite::cividis(256),
+    tip_label = "Walkability Index",
     desc = "National Walkability Index (NatWalkInd): Composite index evaluating overall pedestrian friendliness based on density, diversity, and design. Scale: 1 = Least Walkable (Auto-Dependent Car Suburb); 20 = Most Walkable (Pedestrian-Oriented Urban Core). Across the bi-state metropolitan area, Omaha block groups exhibit significantly superior walkability compared to Council Bluffs, peaking along Omaha's urban core corridors."
   ),
   "eda2_int" = list(
     type = "map", var = "D3A", title = "1. EDA — Total Street Intersection Density (D3A)",
     pal_type = "num", colors = viridisLite::viridis(256),
+    tip_label = "Intersection Density (D3A)",
     desc = "Street Intersection Density, Total (D3A): Total multi-leg street intersections per square mile of unprotected land. Findings from these distributions show Council Bluffs has lower intersection density and a more dispersed street pattern consistent with car-based development, whereas well-connected street grids in East and Central Omaha allow more pedestrian pathways to nearby stops and commerce."
   ),
   "eda3_jphh" = list(
     type = "map", var = "D2A_JPHH", title = "1. EDA — Jobs-to-Housing Ratio (D2A_JPHH)",
     pal_type = "num", colors = viridisLite::plasma(256),
+    tip_label = "Jobs-to-Housing Ratio (D2A_JPHH)",
     desc = "Employment Diversity / Jobs-to-Household Ratio (D2A_JPHH): Ratio of jobs to households within the block group, capturing localized mixed-use balance. Analysis across the bi-state area confirms inequity exists between Omaha and Council Bluffs across seven of the eight indicators; the only exception was an even number of jobs to households on both sides."
   ),
   "eda4_d4a" = list(
     type = "map", var = "D4A_clean", title = "1. EDA — Distance to Nearest Transit Stop (Meters)",
     pal_type = "num", colors = viridisLite::magma(256, direction = -1),
+    tip_label = "Distance to Transit Stop (m)",
     desc = "Distance to Nearest Transit Stop (D4A): Distance (in meters) from the block group population centroid to the nearest transit stop (grey indicates no GTFS transit coverage). The SLD makes use of sentinel values ('-99999') for the 365 census block groups that have no reported regional transit coverage. Omaha block groups have far closer proximity to physical transit stops than Council Bluffs."
   ),
   "eda5_zc" = list(
     type = "map", var = "Pct_ZeroCar", title = "1. EDA — Zero-Vehicle Households (%)",
     pal_type = "num", colors = viridisLite::inferno(256),
+    tip_label = "Zero-Vehicle Households (%)",
     desc = "Zero-Car Household Share (Pct_AO0): Proportion of households with no available vehicle. The distribution for car ownership shows the majority of households have at least one vehicle; however, a small collection of block groups in Downtown, Midtown, North Omaha, South Omaha, and central Council Bluffs have disproportionately high concentrations of zero-vehicle households."
   ),
-  
+
   # --- PART 2: THE 5 Ds ---
   "d1_map_res" = list(
     type = "map", var = "D1A", title = "2. D1 Density — Gross Residential Density (Units/Acre)",
     pal_type = "num", colors = "YlGnBu",
+    tip_label = "Residential Density (units/ac)",
     desc = "Gross Residential Density (D1A): Housing units per acre of unprotected land. Higher values indicate denser residential settlement. Compact residential clustering combined with physical proximity to public transit acts as the fundamental barrier to car dependency, whereas low-density single-family residential developments in West Omaha, Bellevue, and Sarpy require auto dependency due to the distance of daily destinations."
   ),
   "d1_pdp_res" = list(
@@ -217,6 +223,7 @@ figures_catalog <- list(
   "d2_map_arch" = list(
     type = "map", var = "Archetype", title = "2. D2 Diversity — Five Neighborhood Archetypes",
     pal_type = "cat_arch", colors = c("#1b9e77", "#7570b3", "#d95f02", "#e7298a", "#66a61e"),
+    tip_label = "Archetype",
     desc = "Low-density peripheral areas dominate the outer portions of the study region, while transit-accessible mixed-use centers and transit-served residential areas are concentrated in the developed urban core. Auto-oriented residential areas and transit-poor mixed-use areas form important transition zones between these conditions. Transit-poor mixed-use areas may be promising candidates for improved fixed-route connections because housing and destinations are already present but transit access remains weak."
   ),
   "d2_plot_z" = list(
@@ -230,6 +237,7 @@ figures_catalog <- list(
   "d3_map_ped" = list(
     type = "map", var = "D3B", title = "2. D3 Design — Pedestrian Street Intersection Density (D3B)",
     pal_type = "num", colors = "Greens",
+    tip_label = "Pedestrian Intersections (D3B)",
     desc = "Street Intersection Density (D3B): Pedestrian-oriented street grid density (intersections with 3 or more legs per square mile). Higher values reflect a tighter, more interconnected street grid conducive to walking. Well-connected street grids with frequent intersection density allow more pedestrian pathways to nearby stops and commerce, whereas cul-de-sac street layouts make automobile reliance the expected default."
   ),
   "d3_plot_scatter" = list(
@@ -239,6 +247,7 @@ figures_catalog <- list(
   "d4_map_freq" = list(
     type = "map", var = "D4C_clean", title = "2. D4 Distance — Evening Peak Transit Frequency (D4C)",
     pal_type = "num", colors = "Oranges",
+    tip_label = "Peak Transit Frequency (D4C)",
     desc = "Peak-Period Transit Service Frequency (D4C): Scheduled transit service frequency during the weekday evening peak period for qualifying nearby stops. Higher-car-free neighborhoods tended to have greater evening peak service frequency (median 3.00 versus 1.33 in the available records), concentrated along Omaha's primary transit corridors."
   ),
   "d4_pdp_dist" = list(
@@ -248,22 +257,25 @@ figures_catalog <- list(
   "d5_map_transit" = list(
     type = "map", var = "D5CR_clean", title = "2. D5 Destination — 45-Minute Transit Job Accessibility (D5CR)",
     pal_type = "num", colors = "YlOrRd",
+    tip_label = "45-Min Transit Jobs (D5CR)",
     desc = "Transit Regional Job Accessibility (D5CR): Total regional employment accessible within a 45-minute commute via public transit. Higher-car-free neighborhoods with usable transit records had a substantially higher median modeled job-access score than other observed neighborhoods (29,142 versus 6,031). However, the 45-minute commute window applies a fixed ceiling that may not reflect Council Bluffs residents who must undertake daily interstate commutes beyond 45 minutes."
   ),
   "d5_map_gap" = list(
     type = "map", var = "Gap_Candidate", title = "2. D5 Destination — Transit-Gap Screening Candidates (47)",
     pal_type = "cat_gap", colors = c("#d73027", "#fc8d59", "#4575b4", "#e0e0e0"),
+    tip_label = "Screening Status",
     desc = "To identify potential transit-to-employment mismatches, block groups had to have at least 8.68% car-free households (upper quartile) and a valid modeled transit job-access score below the study-area median (9,975). Forty-seven of the 131 higher-car-free block groups with available scores (about 36%) met both conditions, while 51 others could not be screened because data were missing. These 47 locations represent an initial review list for planners, not verified transit deserts."
   ),
   "d5_plot_cov" = list(
     type = "plot", title = "2. D5 Destination — Transit Job Data Coverage & Gap Breakdown",
     desc = "Transit job-access data were available for 341 of 497 block groups in Douglas County, 20 of 137 in Sarpy County, and only 1 of 93 in Pottawattamie County. Missing observations reflect an important limitation of the historical schedule-based source; they do not establish that transit service is absent. A regional planning agency should obtain current, consistent GTFS transit schedules for both sides of the state line before evaluating which jurisdiction is better served."
   ),
-  
+
   # --- PART 3: SYNTHESIS & EQUITY OUTCOMES ---
   "syn_map_res" = list(
     type = "map", var = "Vehicle_Residual", title = "3. Synthesis — Car Ownership Gap (RF Residual)",
     pal_type = "div_res", colors = c("#2e7d32", "#ffffff", "#c62828"),
+    tip_label = "Car Gap (Actual - Predicted)",
     desc = "This map illustrates the 'Car Ownership Gap.' Green blocks dominate East and Central Omaha (Midtown, Downtown, Creighton/UNMC), showing fewer cars than expected. Red blocks indicate more cars than expected, reflecting forced auto ownership. The prominent cluster of deep red around 72nd Street and Center Street represents the metro's primary transit gap, where auto reliance vastly exceeds neighborhood expectations and residents face a compulsory 'car tax.'"
   ),
   "syn_map_biv" = list(
@@ -272,6 +284,7 @@ figures_catalog <- list(
     colors = c("1-1"="#e8e8e8","1-2"="#b0d5df","1-3"="#64acbe",
                "2-1"="#e4acac","2-2"="#ad9ea5","2-3"="#627f8c",
                "3-1"="#c85a5a","3-2"="#985356","3-3"="#564249"),
+    tip_label = "Need vs. Access",
     desc = "This figure cross-references percentage of households with no car against functional transit supply (jobs accessible via transit). Critical transit deserts are the bright red blocks (3-1) with high proportions of zero-car households and low transit-accessible jobs, seen in Council Bluffs neighborhoods bordering the river and portions of North and South Omaha. In contrast, dark plum blocks (3-3) along Omaha's Dodge Street represent low car ownership buffered by high transit job access."
   ),
   "syn_plot_imp" = list(
@@ -292,17 +305,17 @@ ui <- page_sidebar(
     width = 410,
     selectInput(
       "fig_choice",
-      "Explore Story (EDA → 5 Ds → Synthesis):",
+      "Select Figure:",
       choices = list(
         "1. Preliminary EDA" = c(
-          "Walkability Index (Cividis)"              = "eda1_walk",
-          "Street Intersection Density (Viridis)"    = "eda2_int",
-          "Jobs-to-Housing Ratio (Plasma)"           = "eda3_jphh",
-          "Distance to Transit Stop (Magma)"         = "eda4_d4a",
-          "Zero-Vehicle Households % (Inferno)"      = "eda5_zc"
+          "Walkability Index"                        = "eda1_walk",
+          "Street Intersection Density"              = "eda2_int",
+          "Jobs-to-Housing Ratio"                    = "eda3_jphh",
+          "Distance to Transit Stop"                 = "eda4_d4a",
+          "Zero-Vehicle Households %"                = "eda5_zc"
         ),
         "2A. D1 — Density" = c(
-          "Map: Gross Residential Density (YlGnBu)"  = "d1_map_res",
+          "Map: Gross Residential Density"           = "d1_map_res",
           "Chart: Residential Density Tipping Point" = "d1_pdp_res"
         ),
         "2B. D2 — Diversity" = c(
@@ -311,20 +324,20 @@ ui <- page_sidebar(
           "Chart: Zero-Car Share by Archetype"       = "d2_plot_zc"
         ),
         "2C. D3 — Design" = c(
-          "Map: Pedestrian Intersections (Greens)"   = "d3_map_ped",
+          "Map: Pedestrian Intersections"            = "d3_map_ped",
           "Chart: Zero-Car vs. Walkability & Density"= "d3_plot_scatter"
         ),
         "2D. D4 — Distance to Transit" = c(
-          "Map: Peak Transit Frequency (Oranges)"    = "d4_map_freq",
+          "Map: Peak Transit Frequency"              = "d4_map_freq",
           "Chart: Stop Walking Threshold (PDP)"      = "d4_pdp_dist"
         ),
         "2E. D5 — Destination Accessibility" = c(
-          "Map: 45-Min Transit Job Access (YlOrRd)"  = "d5_map_transit",
+          "Map: 45-Min Transit Job Access"           = "d5_map_transit",
           "Map: Transit-Gap Candidates (47)"         = "d5_map_gap",
           "Chart: County Data Coverage Breakdown"    = "d5_plot_cov"
         ),
         "3. Synthesis & Equity Outcomes" = c(
-          "Map: Car Ownership Gap (Green–Red)"       = "syn_map_res",
+          "Map: Car Ownership Gap"                   = "syn_map_res",
           "Map: Bivariate Transit Equity (3×3)"      = "syn_map_biv",
           "Chart: Random Forest Feature Importance"  = "syn_plot_imp",
           "Chart: Omaha vs. Council Bluffs Density"  = "syn_plot_dist"
@@ -345,11 +358,11 @@ ui <- page_sidebar(
 
 # 6. SERVER --------------------------------------------------------------------
 server <- function(input, output, session) {
-  
+
   output$visual_header <- renderText({
     figures_catalog[[input$fig_choice]]$title
   })
-  
+
   output$finding_paragraph <- renderUI({
     meta <- figures_catalog[[input$fig_choice]]
     div(
@@ -357,7 +370,7 @@ server <- function(input, output, session) {
       p(class = "mb-0", meta$desc)
     )
   })
-  
+
   output$visual_panel <- renderUI({
     meta <- figures_catalog[[input$fig_choice]]
     if (meta$type == "map") {
@@ -366,67 +379,82 @@ server <- function(input, output, session) {
       plotlyOutput("active_plot", height = "620px")
     }
   })
-  
+
   output$active_map <- renderLeaflet({
     df   <- metro_sf
     meta <- figures_catalog[[input$fig_choice]]
     req(meta$type == "map")
-    
+
     m_base <- leaflet(df) %>%
       addTiles() %>%
       setView(lng = -96.02, lat = 41.25, zoom = 11)
-    
+
     if (nrow(df) == 0) return(m_base)
-    
-    tips <- sprintf(
-      "<strong>GEOID: %s</strong> (%s)<br/>
-       <b>Archetype:</b> %s<br/>
-       <b>D1 Density:</b> %.1f units/ac | %.1f jobs/ac<br/>
-       <b>D2 Diversity:</b> %.2f jobs/HH | %.2f mix<br/>
-       <b>D3 Design:</b> %.1f/20 walkability | %.0f int/sq mi<br/>
-       <b>D4 Transit:</b> %s stop dist | %s peak freq<br/>
-       <b>D5 Access:</b> %s transit jobs (45m)<br/>
-       <b>Zero-Car HHs:</b> %.1f%% | <b>Car Gap:</b> %+.2f veh/HH",
-      df$GEOID, df$Jurisdiction, coalesce(as.character(df$Archetype), "N/A"),
-      df$D1A, df$D1C, df$D2A_JPHH, df$D2B_E8MIX,
-      df$NatWalkInd, df$D3A,
-      ifelse(is.na(df$D4A_clean), "No Stop", paste0(round(df$D4A_clean), "m")),
-      ifelse(is.na(df$D4C_clean), "N/A", round(df$D4C_clean, 1)),
-      ifelse(is.na(df$D5CR_clean), "Missing", format(round(df$D5CR_clean), big.mark = ",")),
-      df$Pct_ZeroCar, df$Vehicle_Residual
-    ) %>% lapply(htmltools::HTML)
-    
+
     vals <- df[[meta$var]]
-    
+
+    # Format ONLY the active figure's value for hover tooltips
+    fmt_val <- if (is.numeric(vals)) {
+      if (meta$var == "Pct_ZeroCar") {
+        ifelse(is.na(vals), "No data", paste0(round(vals, 1), "%"))
+      } else if (meta$var == "Vehicle_Residual") {
+        ifelse(is.na(vals), "No data", sprintf("%+.2f veh/HH", vals))
+      } else if (meta$var == "D4A_clean") {
+        ifelse(is.na(vals), "No Stop / Missing", paste0(format(round(vals), big.mark = ","), " m"))
+      } else if (meta$var == "D5CR_clean") {
+        ifelse(is.na(vals), "Missing", format(round(vals), big.mark = ","))
+      } else {
+        ifelse(is.na(vals), "No data", format(round(vals, 2), big.mark = ","))
+      }
+    } else {
+      ifelse(is.na(vals), "No data", as.character(vals))
+    }
+
+    tips <- sprintf(
+      "<strong>GEOID: %s</strong> (%s)<br/><b>%s:</b> %s",
+      df$GEOID, df$Jurisdiction, meta$tip_label, fmt_val
+    ) %>% lapply(htmltools::HTML)
+
+    lbl_opts <- labelOptions(
+      noHide = FALSE,
+      direction = "auto",
+      opacity = 0.95
+    )
+
     if (meta$pal_type == "num") {
       pal <- colorNumeric(meta$colors, domain = vals, na.color = "#d9d9d9")
       m_base %>%
-        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5, label = tips,
+        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5,
+                    label = tips, labelOptions = lbl_opts,
                     highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) %>%
         addLegend("bottomright", pal = pal, values = vals, title = meta$title, opacity = 0.85)
     } else if (meta$pal_type == "div_res") {
       lim <- max(abs(vals), na.rm = TRUE)
       pal <- colorNumeric(meta$colors, domain = c(-lim, lim))
       m_base %>%
-        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5, label = tips,
+        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5,
+                    label = tips, labelOptions = lbl_opts,
                     highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) %>%
         addLegend("bottomright", pal = pal, values = vals, title = "Actual - Predicted", opacity = 0.85)
     } else if (meta$pal_type == "cat_arch") {
       pal <- colorFactor(meta$colors, domain = levels(metro_sf$Archetype))
       m_base %>%
-        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5, label = tips,
+        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5,
+                    label = tips, labelOptions = lbl_opts,
                     highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) %>%
         addLegend("bottomright", pal = pal, values = vals, title = "Archetype", opacity = 0.85)
     } else if (meta$pal_type == "cat_gap") {
       pal <- colorFactor(meta$colors, levels = gap_levels)
       m_base %>%
-        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5, label = tips,
+        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.78, color = "#555", weight = 0.5,
+                    label = tips, labelOptions = lbl_opts,
                     highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) %>%
         addLegend("bottomright", pal = pal, values = vals, title = "Screening Status", opacity = 0.85)
     } else if (meta$pal_type == "biv") {
       pal <- colorFactor(unname(meta$colors), levels = names(meta$colors), na.color = "#cccccc")
       m_base %>%
-        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.82, color = "#555", weight = 0.5, label = tips,
+        addPolygons(fillColor = ~pal(vals), fillOpacity = 0.82, color = "#555", weight = 0.5,
+                    label = tips, labelOptions = lbl_opts,
                     highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) %>%
         addLegend("bottomright",
                   colors = c("#c85a5a", "#564249", "#64acbe", "#e8e8e8", "#cccccc"),
@@ -435,11 +463,11 @@ server <- function(input, output, session) {
                   title = "Need vs. Access", opacity = 0.85)
     }
   })
-  
+
   output$active_plot <- renderPlotly({
     id <- input$fig_choice
     df <- sld
-    
+
     if (id == "d1_pdp_res") {
       p <- ggplot(pdp_d1a, aes(x, y)) +
         annotate("rect", xmin = 4, xmax = 7.5, ymin = -Inf, ymax = Inf, alpha = 0.15, fill = "#2e7d32") +
@@ -447,7 +475,7 @@ server <- function(input, output, session) {
         labs(x = "Gross Residential Density (Housing Units / Acre)", y = "Predicted Avg Vehicles per Household") +
         theme_minimal(base_size = 12)
       ggplotly(p)
-      
+
     } else if (id == "d2_plot_z") {
       z_df <- df %>%
         filter(!is.na(Archetype)) %>%
@@ -469,13 +497,13 @@ server <- function(input, output, session) {
         labs(x = NULL, y = "Mean Z-Score (Relative to Regional Mean)", fill = NULL) +
         theme_minimal(base_size = 11)
       ggplotly(p) %>% layout(legend = list(orientation = "h", y = -0.2))
-      
+
     } else if (id == "d2_plot_zc") {
       p <- ggplot(df %>% filter(!is.na(Archetype)), aes(Archetype, Pct_ZeroCar, fill = Archetype)) +
         geom_boxplot(alpha = 0.8) + coord_flip() + scale_fill_brewer(palette = "Dark2") +
         labs(x = NULL, y = "Zero-Vehicle Households (%)") + theme_minimal(base_size = 12) + theme(legend.position = "none")
       ggplotly(p)
-      
+
     } else if (id == "d3_plot_scatter") {
       sc <- df %>%
         select(Jurisdiction, Pct_ZeroCar, `Walkability Index (1-20)` = NatWalkInd, `Residential Density (D1A)` = D1A) %>%
@@ -489,7 +517,7 @@ server <- function(input, output, session) {
         labs(x = "Indicator Value", y = "Zero-Vehicle Households (%)", color = NULL, fill = NULL) +
         theme_minimal(base_size = 11)
       ggplotly(p) %>% layout(legend = list(orientation = "h", y = -0.15))
-      
+
     } else if (id == "d4_pdp_dist") {
       p <- ggplot(pdp_d4a, aes(x, y)) +
         annotate("rect", xmin = 400, xmax = 800, ymin = -Inf, ymax = Inf, alpha = 0.15, fill = "#c62828") +
@@ -497,7 +525,7 @@ server <- function(input, output, session) {
         labs(x = "Distance to Nearest Transit Stop (Meters)", y = "Predicted Avg Vehicles per Household") +
         theme_minimal(base_size = 12)
       ggplotly(p)
-      
+
     } else if (id == "d5_plot_cov") {
       cov_df <- df %>%
         group_by(County_Name) %>%
@@ -510,7 +538,7 @@ server <- function(input, output, session) {
         labs(x = NULL, y = "Number of Census Block Groups", fill = NULL) +
         theme_minimal(base_size = 12)
       ggplotly(p)
-      
+
     } else if (id == "syn_plot_imp") {
       lbls <- c("D1A"="D1: Residential Density", "D1C"="D1: Employment Density",
                 "D2B_E8MIX"="D2: Job-Housing Mix", "D3B"="D3: Intersection Density",
@@ -524,7 +552,7 @@ server <- function(input, output, session) {
         labs(x = NULL, y = "Relative Predictive Power (Gini Node Impurity)") +
         theme_minimal(base_size = 11)
       ggplotly(p)
-      
+
     } else if (id == "syn_plot_dist") {
       dens_df <- df %>%
         select(Jurisdiction,
